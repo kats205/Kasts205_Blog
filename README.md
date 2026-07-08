@@ -8,11 +8,9 @@ Xây dựng trên kiến trúc Full-stack hiện đại với tốc độ phản
 <br />
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js%2016-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/ASP.NET%20Core%209-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core 9" />
-  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Entity%20Framework%209-512BD4?style=for-the-badge&logo=nuget&logoColor=white" alt="EF Core 9" />
+  <img src="https://img.shields.io/badge/Next.js-0A1428?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/ASP.NET%20Core-0A1428?style=flat&logo=dotnet&logoColor=512BD4" alt="ASP.NET Core" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0A1428?style=flat&logo=postgresql&logoColor=336791" alt="PostgreSQL" />
 </p>
 
 ---
