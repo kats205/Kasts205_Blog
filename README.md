@@ -1,94 +1,81 @@
-# PortfolioBlog
+<div align="center">
 
-Portfolio & Blog cá nhân — **Next.js 16 (App Router)** + **ASP.NET Core 9** + **PostgreSQL**.
+# PORTFOLIO & PERSONAL BLOG
 
-## Tech Stack
+**Nền tảng chia sẻ kiến thức công nghệ và danh mục dự án cá nhân thế hệ mới.**<br />
+Xây dựng trên kiến trúc Full-stack hiện đại với tốc độ phản hồi tối ưu.
 
-| Layer | Technology | Platform |
-|---|---|---|
-| Frontend | Next.js 16, TypeScript, pnpm | Vercel |
-| Backend | ASP.NET Core 9 Web API | Railway / Render |
-| Database | PostgreSQL (EF Core 9 + Npgsql) | Supabase (prod) / Local (dev) |
+<br />
 
-## Requirements
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js%2016-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/ASP.NET%20Core%209-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core 9" />
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Entity%20Framework%209-512BD4?style=for-the-badge&logo=nuget&logoColor=white" alt="EF Core 9" />
+</p>
 
-- [Node.js 20 LTS](https://nodejs.org/) or higher
-- [pnpm](https://pnpm.io/) — `npm install -g pnpm`
-- [.NET 9 SDK](https://dotnet.microsoft.com/download)
-- PostgreSQL 16 (local dev) — Docker recommended:
-  ```bash
-  docker run --name portfolioblog-db \
-    -e POSTGRES_PASSWORD=localpass \
-    -e POSTGRES_DB=portfolioblog_dev \
-    -p 5432:5432 -d postgres:16
-  ```
+---
 
-## Quick Start
+</div>
 
-### 1. Backend
+<br />
+
+<div align="center">
+
+## GIỚI THIỆU
+
+Dự án được thiết kế theo triết lý **tối giản, sang trọng và tập trung vào trải nghiệm đọc**. Hệ thống kết hợp khả năng dựng trang tĩnh & phục vụ giao diện siêu tốc của **Next.js (App Router)** với độ ổn định, hiệu năng xử lý cao của **ASP.NET Core 9 Web API**.
+
+</div>
+
+<br />
+
+<div align="center">
+
+## NỀN TẢNG CÔNG NGHỆ
+
+| Lớp hệ thống | Công nghệ chính | Môi trường triển khai |
+| :---: | :---: | :---: |
+| **Giao diện (Frontend)** | Next.js 16, TypeScript, CSS chuẩn | **Vercel** |
+| **Dịch vụ API (Backend)** | ASP.NET Core 9 Web API, Entity Framework Core 9 | **Railway / Render** |
+| **Cơ sở dữ liệu (Database)** | PostgreSQL 16 | **Supabase** |
+
+</div>
+
+<br />
+
+<div align="center">
+
+## HƯỚNG DẪN KHỞI CHẠY NHANH
+
+</div>
+
+### 1. Khởi chạy máy chủ API (Backend)
 
 ```bash
-# Copy and fill in your local secrets
-cp backend/PortfolioBlog.Api/appsettings.Development.example.json \
-   backend/PortfolioBlog.Api/appsettings.Development.json
-
-# Edit appsettings.Development.json:
-# - Set your local PostgreSQL connection string
-# - Set a strong JWT secret (min 32 chars)
-
-# Run
-dotnet run --project backend/PortfolioBlog.Api
-# API available at http://localhost:5000
-# Swagger UI at  http://localhost:5000/openapi
+cd backend/PortfolioBlog.Api
+dotnet run
 ```
 
-### 2. Frontend
+> API Server sẽ lắng nghe tại **`http://localhost:5000`**
+
+### 2. Khởi chạy giao diện người dùng (Frontend)
 
 ```bash
-cp frontend/.env.example frontend/.env.local
-# Edit .env.local if your backend runs on a different port
-
 cd frontend
 pnpm install
 pnpm dev
-# App available at http://localhost:3000
 ```
 
-### 3. Verify
+> Mở trình duyệt tại **`http://localhost:3000`** — Giao diện sẽ hiển thị trạng thái kết nối trực tiếp với Backend.
 
-Open `http://localhost:3000` — you should see **✅ Backend connected**.
+<br />
 
-## Project Structure
+---
 
-```
-/
-├── backend/
-│   └── PortfolioBlog.Api/
-│       ├── Controllers/        # PostsController, AuthController, TagsController
-│       ├── Models/             # Post, Tag, DTOs
-│       ├── Data/               # AppDbContext
-│       └── Migrations/         # EF Core migrations
-└── frontend/
-    ├── app/                    # Next.js App Router pages
-    ├── lib/
-    │   └── api.ts              # Typed fetch wrapper for backend API
-    └── .env.example            # Environment variable template
-```
+<div align="center">
 
-## Useful Commands
+**PortfolioBlog** &bull; Kiến tạo trải nghiệm web sắc nét và tối ưu.
 
-| Action | Command |
-|---|---|
-| Build backend | `dotnet build backend/PortfolioBlog.sln` |
-| Run backend | `dotnet run --project backend/PortfolioBlog.Api` |
-| Apply migrations | `dotnet ef database update` (from `backend/PortfolioBlog.Api/`) |
-| Run frontend dev | `pnpm dev` (from `frontend/`) |
-| Build frontend | `pnpm build` (from `frontend/`) |
-
-## Deployment
-
-- **Frontend** → Vercel (auto CI/CD from GitHub)
-- **Backend** → Railway or Render (set env vars in dashboard)
-- **Database** → Supabase (free tier ~500MB)
-
-> ⚠️ Never commit `appsettings.Development.json` or `frontend/.env.local` — both are gitignored.
+</div>
