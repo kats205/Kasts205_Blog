@@ -1,24 +1,58 @@
+import React from "react";
+import Link from "next/link";
+
 export default async function Home() {
   let status = "⏳ Checking backend connection...";
+  let isOnline = false;
 
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/health`, {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+    const res = await fetch(`${apiUrl}/health`, {
       cache: "no-store",
     });
-    status = res.ok
-      ? "✅ Backend connected"
-      : `❌ Backend responded with ${res.status}`;
+    if (res.ok) {
+      status = "API Live Connected";
+      isOnline = true;
+    } else {
+      status = `API Error (${res.status})`;
+    }
   } catch {
-    status = "❌ Backend unreachable — is `dotnet run` running?";
+    status = "Backend Local Offline (dotnet run to connect)";
   }
 
   return (
-    <main style={{ padding: "2rem", fontFamily: "monospace" }}>
-      <h1>PortfolioBlog — Dev Check</h1>
-      <p style={{ fontSize: "1.2rem", marginTop: "1rem" }}>{status}</p>
-      <p style={{ color: "#666", marginTop: "0.5rem", fontSize: "0.85rem" }}>
-        API URL: {process.env.NEXT_PUBLIC_API_URL}
-      </p>
-    </main>
+    <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
+      {/* Status Pill */}
+      <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-[#cccccc]">
+        <span
+          className={`h-2 w-2 rounded-full ${
+            isOnline ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
+          }`}
+        />
+        <span>{status}</span>
+      </div>
+
+      {/* Hero Section */}
+      <div className="max-w-4xl">
+        <h1 className="font-hero tracking-tight text-white">
+          Architecting resilient backend systems & scalable cloud platforms.
+        </h1>
+        <p className="mt-6 font-lead max-w-2xl text-[#cccccc]">
+          Backend & DevOps Engineer focused on ASP.NET Core microservices, distributed PostgreSQL databases, and high-performance engineering.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link href="/projects" className="btn-action-blue">
+            Explore Projects
+          </Link>
+          <Link
+            href="/blog"
+            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+          >
+            Read Articles
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
