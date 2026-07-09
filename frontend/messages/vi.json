@@ -1,0 +1,28 @@
+{
+  "Nav": {
+    "home": "Trang chủ",
+    "blog": "Bài viết",
+    "projects": "Dự án",
+    "about": "Giới thiệu",
+    "admin": "Quản trị"
+  },
+  "Hero": {
+    "role": "Kỹ Sư Backend & DevOps",
+    "tagline": "Thiết kế hệ thống hiệu năng cao, kiến trúc Cloud linh hoạt và tự động hóa quy trình phần mềm.",
+    "ctaProjects": "Khám phá dự án",
+    "ctaBlog": "Đọc bài viết kỹ thuật"
+  },
+  "Sections": {
+    "skillsTitle": "Kỹ Năng Cốt Lõi",
+    "skillsSubtitle": "Hệ sinh thái công nghệ & kiến trúc mà tôi vận hành trong môi trường thực tế.",
+    "projectsTitle": "Dự Án Nổi Bật",
+    "projectsSubtitle": "Các dự án hệ thống và công cụ kỹ thuật tiêu biểu.",
+    "blogTitle": "Bài Viết Mới Nhất",
+    "blogSubtitle": "Ghi chép kỹ thuật, kinh nghiệm debug và tối ưu hóa hệ thống.",
+    "connectTitle": "Kết Nối & Hợp Tác",
+    "connectSubtitle": "Sẵn sàng trao đổi về kiến trúc hệ thống, Cloud Infrastructure và cơ hội hợp tác."
+  },
+  "Footer": {
+    "rights": "Bản quyền thuộc về Kasts205. Thiết kế cảm hứng từ Apple Dark Mode."
+  }
+}
