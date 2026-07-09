@@ -8,9 +8,11 @@ Built for speed, editorial readability, and enterprise-grade reliability.
 <br />
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-0D1117?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/ASP.NET%20Core-0D1117?style=for-the-badge&logo=dotnet&logoColor=512BD4" alt="ASP.NET Core" />
-  <img src="https://img.shields.io/badge/PostgreSQL-0D1117?style=for-the-badge&logo=postgresql&logoColor=336791" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
 </p>
 
 ---
@@ -109,7 +111,6 @@ Ensure you have the following installed on your local development environment be
 cd backend/PortfolioBlog.Api
 dotnet run
 ```
-> The API server will listen at **`http://localhost:5000`**
 
 ### 2. Start the Frontend Development Server
 ```bash

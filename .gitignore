@@ -58,13 +58,22 @@ nunit-*.xml
 
 # ===== Backend (PortfolioBlog.Api) =====
 backend/**/appsettings.Development.json
+backend/**/appsettings.Production.json
+**/appsettings.Development.json
+**/appsettings.Production.json
 
 # ===== Frontend (Next.js) =====
+frontend/.env
 frontend/.env.local
+frontend/.env.*.local
 frontend/.next/
 frontend/node_modules/
 frontend/.pnpm-debug.log
 
+# ===== CodeGraph & AI tooling =====
+.codegraph/
+
 # ===== Misc =====
 .DS_Store
 Thumbs.db
+
