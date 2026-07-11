@@ -49,7 +49,13 @@ namespace PortfolioBlog.Api.Controllers
                 return Unauthorized(new { message = "Sai tên đăng nhập hoặc mật khẩu." });
             }
 
-            var jwtSecret = _config["Jwt:SecretKey"] ?? "SUPER_SECRET_KEY_MUST_BE_LONG_ENOUGH_FOR_HS256_IN_ENV";
+            var configuredSecret = _config["Jwt:SecretKey"];
+            if (_env.IsProduction() && string.IsNullOrWhiteSpace(configuredSecret))
+            {
+                throw new InvalidOperationException("CRITICAL SECURITY ERROR: 'Jwt:SecretKey' must be explicitly configured in environment variables in Production mode.");
+            }
+
+            var jwtSecret = configuredSecret ?? "DEV_ONLY_SUPER_SECRET_KEY_MUST_BE_LONG_ENOUGH_FOR_HS256";
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

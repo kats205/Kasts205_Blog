@@ -18,8 +18,16 @@ namespace PortfolioBlog.Api.Scripts
                 return;
             }
 
+            var env = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
             var defaultUsername = config["Admin:Username"] ?? "admin";
-            var defaultPassword = config["Admin:Password"] ?? "Admin@Kasts205!2026";
+            var configuredPassword = config["Admin:Password"];
+
+            if (env.IsProduction() && string.IsNullOrWhiteSpace(configuredPassword))
+            {
+                throw new InvalidOperationException("CRITICAL SECURITY ERROR: 'Admin:Password' must be explicitly set in environment variables when running in Production mode. Seeding default passwords in Production is prohibited.");
+            }
+
+            var defaultPassword = configuredPassword ?? "DevOnly_Admin@Kats205!2026";
 
             var admin = new Admin
             {

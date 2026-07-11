@@ -31,7 +31,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 
 // JWT Authentication
-var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? "SUPER_SECRET_KEY_MUST_BE_LONG_ENOUGH_FOR_HS256_IN_ENV";
+var configuredJwtSecret = builder.Configuration["Jwt:SecretKey"];
+if (builder.Environment.IsProduction() && string.IsNullOrWhiteSpace(configuredJwtSecret))
+{
+    throw new InvalidOperationException("CRITICAL SECURITY ERROR: 'Jwt:SecretKey' must be explicitly configured in environment variables when running in Production mode.");
+}
+
+var jwtSecret = configuredJwtSecret ?? "DEV_ONLY_SUPER_SECRET_KEY_MUST_BE_LONG_ENOUGH_FOR_HS256";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "PortfolioBlogApi";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "PortfolioBlogClient";
 
