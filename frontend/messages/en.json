@@ -1,0 +1,28 @@
+{
+  "Nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "projects": "Projects",
+    "about": "About",
+    "admin": "Admin"
+  },
+  "Hero": {
+    "role": "Backend & DevOps Engineer",
+    "tagline": "Architecting high-performance distributed systems, resilient cloud infrastructures, and automated CI/CD pipelines.",
+    "ctaProjects": "Explore Projects",
+    "ctaBlog": "Read Technical Blog"
+  },
+  "Sections": {
+    "skillsTitle": "Core Engineering Skills",
+    "skillsSubtitle": "Modern technology ecosystem and architectures deployed in production environments.",
+    "projectsTitle": "Selected Projects",
+    "projectsSubtitle": "Production-grade backend architectures, tools, and platforms.",
+    "blogTitle": "Latest Engineering Notes",
+    "blogSubtitle": "Deep dives into backend optimization, debugging, and system design.",
+    "connectTitle": "Let's Connect",
+    "connectSubtitle": "Always open to discussing scalable architectures, cloud engineering, and career opportunities."
+  },
+  "Footer": {
+    "rights": "All rights reserved by Kats205. Designed with Apple Dark Mode aesthetics."
+  }
+}
