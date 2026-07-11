@@ -22,7 +22,6 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
 });
-
 // Database
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -116,7 +115,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseMiddleware<CsrfMiddleware>();
-
 app.MapControllers();
 
 // Health check endpoint

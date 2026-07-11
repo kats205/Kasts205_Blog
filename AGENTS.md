@@ -69,6 +69,7 @@
 - Do not introduce new frontend libraries unless explicitly requested.
 - Use CSS custom properties from DESIGN.md tokens — never inline hex.
 - Admin routes pattern: list at `/admin/[entity]`, create at `/new`, edit at `/[id]`.
+- Use Context7 for current docs when working with library/framework/API/CLI syntax.
 
 ## Security Model
 - **Auth mechanism:** Single-admin JWT — admin logs in via `POST /api/auth/login` (AuthController) to receive a token, attached in header `Authorization: Bearer <token>` for write requests.

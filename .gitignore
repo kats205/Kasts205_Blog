@@ -72,6 +72,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+frontend/.pnpm-debug.log
+
+# ----- Local Config & Secrets -----
+frontend/.env.local
+backend/**/appsettings.Development.json
 
 # ----- CodeGraph, IDEs & AI Tooling -----
 .codegraph/
@@ -90,4 +95,3 @@ yarn-error.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
-
