@@ -42,6 +42,20 @@
 - Build frontend prod:   `pnpm build` from `frontend/`
 - Install frontend pkg:  `pnpm add <pkg>` from `frontend/`
 
+## Verification & Pre-Flight Checks (Context-Aware)
+*Run only the checks relevant to the files/layers you modified — **do not blindly run all commands on every small change**:*
+- **Frontend TypeScript check** (when modifying `.ts` / `.tsx` files or types):  
+  `pnpm tsc --noEmit` (from `frontend/`)
+- **Frontend Linter check** (when adding/modifying components, imports, or code style):  
+  `pnpm lint` (from `frontend/`)
+- **Frontend Production Build** (when modifying layout, routing config, `next-intl`, or global CSS):  
+  `pnpm build` (from `frontend/`)
+- **Backend Build & Validation** (when modifying `.cs` files, Controllers, DTOs, or EF Models):  
+  `dotnet build backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj`
+- **Git Security & Ignore check** (before committing or when adding new config files):  
+  `git status -s` *(ensure no `.env`, `appsettings.*.json`, or real secrets appear untracked)*
+
+
 ## Approved Libraries
 - `next-intl` — i18n (VI/EN bilingual, explicitly approved)
 - `gsap` — animations (ScrollTrigger, SplitText)
@@ -57,12 +71,12 @@
 - Admin routes pattern: list at `/admin/[entity]`, create at `/new`, edit at `/[id]`.
 
 ## Security Model
-- **Auth mechanism:** Single-admin JWT — admin đăng nhập qua `POST /api/auth/login` (AuthController) để nhận token, gửi kèm trong header `Authorization: Bearer <token>` cho các request cần quyền ghi.
-- **Phân quyền theo HTTP method:**
-  - `GET` — public, không cần auth (đọc bài viết, tags, projects, v.v.)
-  - `POST` / `PUT` / `DELETE` — bảo vệ bằng `[Authorize]`
-- **Secret management:** Connection string PostgreSQL và JWT secret key lưu trong biến môi trường, không commit vào Git. File `.gitignore` phải cover `appsettings.Development.json`, `.env`, `.env.local` ngay từ commit đầu tiên — repo là public trên GitHub nên rò rỉ secret trong history là không thể khôi phục.
-- **CORS:** Frontend và backend deploy tách domain → phải cấu hình CORS whitelist origin (Vercel URL + `localhost:3000` cho dev). Không dùng `AllowAnyOrigin()` trên production.
+- **Auth mechanism:** Single-admin JWT — admin logs in via `POST /api/auth/login` (AuthController) to receive a token, attached in header `Authorization: Bearer <token>` for write requests.
+- **HTTP Method Permissions:**
+  - `GET` — public, auth not required (read posts, tags, projects, etc.)
+  - `POST` / `PUT` / `DELETE` — protected via `[Authorize]`
+- **Secret management:** PostgreSQL connection string and JWT secret key are stored in environment variables and never committed to Git. The `.gitignore` file must cover `appsettings.Development.json`, `.env`, and `.env.local` from the first commit — since the repo is public on GitHub, leaked history cannot be undone.
+- **CORS:** Frontend and backend are deployed on separate domains → configure CORS whitelist origin (Vercel URL + `localhost:3000` for dev). Do not use `AllowAnyOrigin()` in production.
 
 ## Useful Workflows
 - Bug fix:        `.agents/workflows/fix-bug.md`
