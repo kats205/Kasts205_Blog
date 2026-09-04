@@ -1,13 +1,24 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/routing";
 
 export default function GlobalNav() {
+  const locale = useLocale();
   const pathname = usePathname();
-  const [lang, setLang] = useState<"VI" | "EN">("VI");
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [optimisticLocale, setOptimisticLocale] = useState<string | null>(null);
+
+  const activeLocale = optimisticLocale || locale;
+
+  const [prevLocale, setPrevLocale] = useState(locale);
+
+  if (locale !== prevLocale) {
+    setPrevLocale(locale);
+    setOptimisticLocale(null);
+  }
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -22,11 +33,16 @@ export default function GlobalNav() {
   }, [mobileMenuOpen]);
 
   const toggleLang = () => {
-    setLang((prev) => (prev === "VI" ? "EN" : "VI"));
+    const nextLocale = activeLocale === "vi" ? "en" : "vi";
+    setOptimisticLocale(nextLocale);
+    document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+
+    const cleanPath = pathname.replace(/^\/(vi|en)(\/|$)/, "/") || "/";
+    router.replace(cleanPath, { locale: nextLocale });
   };
 
   const navLinks = [
-    { label: lang === "VI" ? "TRANG CHỦ" : "HOME", href: "/" },
+    { label: activeLocale === "vi" ? "TRANG CHỦ" : "HOME", href: "/" },
     { label: "BLOG", href: "/blog" },
     { label: "PROJECTS", href: "/projects" },
   ];
@@ -67,7 +83,7 @@ export default function GlobalNav() {
             <button
               onClick={toggleLang}
               aria-label="Toggle language"
-              className={`lang-toggle ${lang === "EN" ? "is-en" : ""}`}
+              className={`lang-toggle ${activeLocale === "en" ? "is-en" : ""}`}
             >
               <span className="lang-toggle-circle"></span>
               <span className="lang-toggle-text">VI</span>
@@ -80,7 +96,7 @@ export default function GlobalNav() {
               rel="noopener noreferrer"
               className="editorial-nav-link p-0"
             >
-              GitHub &nearr;
+              GitHub ↗
             </a>
           </div>
 
@@ -124,7 +140,7 @@ export default function GlobalNav() {
                 setMobileMenuOpen(false);
               }}
               aria-label="Toggle language"
-              className={`lang-toggle ${lang === "EN" ? "is-en" : ""} lang-toggle-mobile`}
+              className={`lang-toggle ${activeLocale === "en" ? "is-en" : ""} lang-toggle-mobile`}
             >
               <span className="lang-toggle-circle"></span>
               <span className="lang-toggle-text">VI</span>
@@ -136,7 +152,7 @@ export default function GlobalNav() {
               rel="noopener noreferrer"
               className="editorial-mobile-btn-action"
             >
-              GitHub &nearr;
+              GitHub ↗
             </a>
           </div>
         </div>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Geist, Source_Serif_4 } from "next/font/google";
+import { Playfair_Display, Geist, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import GlobalNav from "@/components/layout/GlobalNav";
 import Footer from "@/components/layout/Footer";
+import LocalePageTransition from "@/components/layout/LocalePageTransition";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-playfair",
   weight: ["400", "600", "700"],
   style: ["normal", "italic"],
@@ -19,10 +20,16 @@ const geist = Geist({
 });
 
 const sourceSerif4 = Source_Serif_4({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-source-serif-4",
-  weight: ["300", "400", "600"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -40,11 +47,13 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${playfair.variable} ${geist.variable} ${sourceSerif4.variable}`} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${playfair.variable} ${geist.variable} ${sourceSerif4.variable} ${jetBrainsMono.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-screen flex flex-col antialiased">
         <NextIntlClientProvider messages={messages}>
           <GlobalNav />
-          <main className="flex-1 w-full pt-24 overflow-x-hidden">{children}</main>
+          <LocalePageTransition>
+            <main className="flex-1 w-full pt-24">{children}</main>
+          </LocalePageTransition>
           <Footer />
         </NextIntlClientProvider>
       </body>

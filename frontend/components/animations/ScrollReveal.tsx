@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-// Register ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -16,70 +17,96 @@ interface ScrollRevealProps {
   delay?: number;
   duration?: number;
   scale?: number;
+  staggerSelector?: string;
+  stagger?: number;
+  staticRender?: boolean;
 }
 
 export default function ScrollReveal({
   children,
   className = "",
   direction = "up",
-  distance = 24,
+  distance = 32,
   delay = 0,
-  duration = 0.8,
+  duration = 0.85,
   scale = 1.0,
+  staggerSelector,
+  stagger = 0.08,
+  staticRender = false,
 }: ScrollRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const listener = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener("change", listener);
-    return () => mediaQuery.removeEventListener("change", listener);
-  }, []);
 
   useGSAP(
     () => {
-      if (!containerRef.current) return;
-
-      if (prefersReducedMotion) {
-        gsap.set(containerRef.current, { x: 0, y: 0, opacity: 1, scale: 1 });
-        return;
-      }
+      const container = containerRef.current;
+      if (!container) return;
+      if (staticRender) return;
 
       const xStart = direction === "left" ? distance : direction === "right" ? -distance : 0;
       const yStart = direction === "up" ? distance : direction === "down" ? -distance : 0;
 
-      gsap.fromTo(
-        containerRef.current,
-        {
-          x: xStart,
-          y: yStart,
-          opacity: 0,
-          scale: scale,
-        },
-        {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: duration,
-          delay: delay,
-          ease: "cubic-bezier(0.32, 0.72, 0, 1)",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 88%",
-            toggleActions: "play none none none",
+      const rect = container.getBoundingClientRect();
+      const isAboveFold = rect.top < window.innerHeight * 0.85;
+
+      const targets = staggerSelector ? container.querySelectorAll(staggerSelector) : container;
+
+      if (isAboveFold) {
+        // Element is in viewport on page load: play entrance animation immediately with delay
+        gsap.fromTo(
+          targets,
+          {
+            x: xStart,
+            y: yStart,
+            opacity: 0,
+            scale: scale,
           },
-        }
-      );
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: duration,
+            delay: delay,
+            stagger: staggerSelector ? stagger : 0,
+            ease: "power3.out",
+            force3D: true,
+          }
+        );
+      } else {
+        // Element is below the fold: animate when scrolled into view
+        gsap.fromTo(
+          targets,
+          {
+            x: xStart,
+            y: yStart,
+            opacity: 0,
+            scale: scale,
+          },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: duration,
+            delay: delay,
+            stagger: staggerSelector ? stagger : 0,
+            ease: "power3.out",
+            force3D: true,
+            scrollTrigger: {
+              trigger: container,
+              start: "top 88%",
+              toggleActions: "play none none none",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, direction, distance, delay, duration, scale] }
+    {
+      scope: containerRef,
+      dependencies: [direction, distance, delay, duration, scale, staggerSelector, stagger, staticRender],
+    }
   );
 
   return (
