@@ -80,6 +80,9 @@ backend/**/appsettings.Development.json
 
 # ----- CodeGraph, IDEs & AI Tooling -----
 .codegraph/
+.codebase-memory/
+tools/
+.agents/skills/
 .gemini/
 .cursor/
 .idea/
