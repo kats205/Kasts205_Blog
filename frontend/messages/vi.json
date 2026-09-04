@@ -12,6 +12,49 @@
     "ctaProjects": "Khám phá dự án",
     "ctaBlog": "Đọc bài viết kỹ thuật"
   },
+  "Home": {
+    "heroRole": "KỸ SƯ CLOUD / BUILDER",
+    "heroTagline": "Thiết kế các hệ thống khả mở, chuẩn xác và tin cậy.",
+    "philosophyQuote": "“Tôi xây dựng những hệ thống khả mở.”",
+    "intro": [
+      "Xin chào, tôi là Nguyễn Phạm Bảo Khanh — sinh viên năm cuối chuyên ngành Công nghệ thông tin tại Phân hiệu Trường Đại học GTVT tại Tp. Hồ Chí Minh.",
+      "Tôi định hướng phát triển sự nghiệp trở thành Kỹ sư Cloud, với niềm đam mê sâu sắc dành cho AWS, tự động hóa hạ tầng và các kiến trúc phần mềm vững chắc. Trọng tâm của tôi là chuyển hóa các bài toán phức tạp thành những giải pháp cloud-native mượt mà, khả năng chịu lỗi cao.",
+      "Vượt ra ngoài khuôn khổ kỹ thuật truyền thống, tôi hào hứng xây dựng các dự án thực tế kết hợp mã nguồn tinh tế với các công cụ AI, liên tục khám phá những giới hạn mới trong phát triển full-stack và điện toán đám mây hiện đại."
+    ],
+    "skillsTitle": "KỸ NĂNG CỐT LÕI",
+    "certificationsTitle": "CHỨNG CHỈ",
+    "verified": "ĐÃ XÁC MINH",
+    "futureCertification": "Chứng chỉ sắp tới",
+    "comingSoon": "[SẮP RA MẮT]",
+    "emptySlot": "[Ô TRỐNG]",
+    "courseCertificates": "Chứng chỉ khóa học",
+    "courseCertificatesDescription": "Chứng chỉ hoàn thành từ AWS Skill Builder, Cisco NetAcad và các khóa học khác.",
+    "viewAll": "XEM TẤT CẢ",
+    "selectedWorks": "CÔNG TRÌNH TIÊU BIỂU",
+    "featuredArchitectures": "KIẾN TRÚC & HỆ THỐNG KỸ THUẬT TIÊU BIỂU",
+    "viewArchitecture": "XEM KIẾN TRÚC ↗",
+    "uptimeObjective": "MỤC TIÊU UPTIME",
+    "systemsQuote": "“Khả năng chịu tải, tự động hóa và thiết kế bền vững không phải lựa chọn cao cấp — đó là yêu cầu của hệ thống.”",
+    "experience": "KINH NGHIỆM",
+    "experienceStudent": "Sinh viên Kỹ thuật phần mềm",
+    "experienceStudentOrganization": "@ Đại học Duy Tân",
+    "experienceStudentDescription": "Theo học Kỹ thuật phần mềm, tập trung vào điện toán đám mây và kiến trúc hệ thống phân tán.",
+    "experienceSelfStudy": "Tự học Cloud Engineering",
+    "experienceSelfStudyOrganization": "@ Độc lập",
+    "experienceSelfStudyDescription": "Nắm vững các dịch vụ AWS, container hóa với Docker và viết script triển khai hạ tầng bằng Python.",
+    "experienceProjects": "Xây dựng dự án Cloud & Fullstack",
+    "experienceProjectsOrganization": "@ Cá nhân",
+    "experienceProjectsDescription": "Phát triển serverless API, dashboard chi phí và pipeline website tĩnh bằng AWS, React và CI/CD tự động.",
+    "futureRole": "[VAI TRÒ TƯƠNG LAI]",
+    "futureRoleTitle": "Thêm kinh nghiệm tại đây",
+    "futureRoleOrganization": "@ [Tổ chức]",
+    "futureRoleDescription": "// TODO: Cập nhật vai trò junior hoặc kỳ thực tập đầu tiên.",
+    "blogWriting": "BLOG / GHI CHÉP",
+    "readArticle": "ĐỌC BÀI VIẾT ↗"
+    ,"cloudInfrastructure": "Cloud & Hạ tầng", "development": "Phát triển", "toolsPractices": "Công cụ & Thực hành",
+    "awsCertificate": "AWS Cloud Practitioner (CLF-C02)", "projectPortfolio": "Portfolio Fullstack & Blog kỹ thuật", "projectPortfolioDescription": "Xây dựng với ASP.NET Core 8 Web API, PostgreSQL trên Supabase và Next.js App Router. Có JWT admin, migration EF Core và SSG/ISR.", "projectPipeline": "Hạ tầng CI/CD cho website tĩnh", "projectPipelineDescription": "Pipeline triển khai hạ tầng cloud với release không downtime, tự động làm mới CDN, cấp SSL và kiểm thử tích hợp bằng container.",
+    "blogOneTitle": "Xây dựng Web API ASP.NET Core 8 với PostgreSQL & Supabase", "blogOneDescription": "Khám phá clean architecture, migration Entity Framework Core và JWT admin cho triển khai cloud.", "blogTwoTitle": "Vì sao hệ thống hiệu năng cao cần mô hình hóa dữ liệu tốt", "blogTwoDescription": "Index, chuẩn hóa quan hệ, query plan và domain model giúp tránh nghẽn khi tải tăng.", "blogThreeTitle": "Pipeline CI/CD zero-downtime với Docker & GitHub Actions", "blogThreeDescription": "Xây dựng pipeline container hóa với health check, CDN invalidation và rollback tự động."
+  },
   "Sections": {
     "skillsTitle": "Kỹ Năng Cốt Lõi",
     "skillsSubtitle": "Hệ sinh thái công nghệ & kiến trúc mà tôi vận hành trong môi trường thực tế.",
@@ -21,6 +64,16 @@
     "blogSubtitle": "Ghi chép kỹ thuật, kinh nghiệm debug và tối ưu hóa hệ thống.",
     "connectTitle": "Kết Nối & Hợp Tác",
     "connectSubtitle": "Sẵn sàng trao đổi về kiến trúc hệ thống, Cloud Infrastructure và cơ hội hợp tác."
+  },
+  "Blog": {
+    "title": "BÀI VIẾT & CHIA SẺ KỸ THUẬT",
+    "subtitle": "Ghi chép chuyên sâu về hệ thống phân tán, hạ tầng đám mây và tối ưu backend.",
+    "allArticles": "TẤT CẢ BÀI VIẾT",
+    "readArticle": "Đọc bài viết",
+    "backToBlog": "Quay lại danh sách",
+    "publishedOn": "Ngày đăng",
+    "readingTime": "phút đọc",
+    "noPosts": "Chưa có bài viết nào trong danh mục này."
   },
   "Footer": {
     "rights": "Bản quyền thuộc về Kats205. Thiết kế cảm hứng từ Apple Dark Mode."

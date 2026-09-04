@@ -12,6 +12,49 @@
     "ctaProjects": "Explore Projects",
     "ctaBlog": "Read Technical Blog"
   },
+  "Home": {
+    "heroRole": "CLOUD ENGINEER / BUILDER",
+    "heroTagline": "Designing systems that scale, elegantly and reliably.",
+    "philosophyQuote": "“I build systems that scale.”",
+    "intro": [
+      "Hi, I'm Nguyễn Phạm Bảo Khanh — a final-year Information Technology student at the University of Transport and Communications - Campus in Ho Chi Minh City, Vietnam.",
+      "I am pursuing a career as a Cloud Engineer, with a deep passion for AWS, infrastructure automation, and robust software architectures. My focus is on turning complex requirements into seamless, resilient cloud-native solutions.",
+      "Beyond traditional engineering, I thrive on building real-world projects that combine elegant code with AI tools, constantly exploring the edge of what's possible in modern full-stack and cloud development."
+    ],
+    "skillsTitle": "CORE SKILLS",
+    "certificationsTitle": "CERTIFICATIONS",
+    "verified": "VERIFIED",
+    "futureCertification": "Future Certification",
+    "comingSoon": "[COMING SOON]",
+    "emptySlot": "[EMPTY SLOT]",
+    "courseCertificates": "Course Certificates",
+    "courseCertificatesDescription": "Completion certificates from AWS Skill Builder, Cisco NetAcad, and more.",
+    "viewAll": "VIEW ALL",
+    "selectedWorks": "SELECTED WORKS",
+    "featuredArchitectures": "FEATURED ARCHITECTURES & TECHNICAL SYSTEMS",
+    "viewArchitecture": "VIEW ARCHITECTURE ↗",
+    "uptimeObjective": "UPTIME OBJECTIVE",
+    "systemsQuote": "“High concurrency, automated orchestration, and resilient design are not premium options — they are system mandates.”",
+    "experience": "EXPERIENCE",
+    "experienceStudent": "Software Engineering Student",
+    "experienceStudentOrganization": "@ Duy Tan University",
+    "experienceStudentDescription": "Pursuing a degree in Software Engineering with a focus on cloud computing and distributed systems architecture.",
+    "experienceSelfStudy": "Self-studying Cloud Engineering",
+    "experienceSelfStudyOrganization": "@ Independent",
+    "experienceSelfStudyDescription": "Mastering core AWS services, containerization with Docker, and scripting infrastructure deployments with Python.",
+    "experienceProjects": "Building Cloud & Fullstack Projects",
+    "experienceProjectsOrganization": "@ Personal",
+    "experienceProjectsDescription": "Developing serverless APIs, cost dashboards, and static site pipelines using AWS, React, and automated CI/CD.",
+    "futureRole": "[FUTURE ROLE]",
+    "futureRoleTitle": "Add experience here",
+    "futureRoleOrganization": "@ [Organization]",
+    "futureRoleDescription": "// TODO: Update with your first junior role or internship details.",
+    "blogWriting": "BLOG / WRITING",
+    "readArticle": "READ ARTICLE ↗"
+    ,"cloudInfrastructure": "Cloud & Infrastructure", "development": "Development", "toolsPractices": "Tools & Practices",
+    "awsCertificate": "AWS Cloud Practitioner (CLF-C02)", "projectPortfolio": "Production Fullstack Portfolio & Technical Blog", "projectPortfolioDescription": "Architected with ASP.NET Core 8 Web API, PostgreSQL on Supabase, and Next.js App Router. Includes JWT admin security, EF Core migrations, and SSG/ISR.", "projectPipeline": "Static Website CI/CD Pipeline Infrastructure", "projectPipelineDescription": "Automated cloud infrastructure deployment with zero-downtime releases, CDN invalidation, SSL provisioning, and containerized integration testing.",
+    "blogOneTitle": "Architecting ASP.NET Core 8 Web APIs with PostgreSQL & Supabase", "blogOneDescription": "Exploring clean architecture, Entity Framework Core migrations, and secure admin JWT for cloud deployments.", "blogTwoTitle": "Why High-Performance Systems Demand Clean Data Modeling", "blogTwoDescription": "How indexing, relational normalization, query plans, and domain modeling prevent bottlenecks under load.", "blogThreeTitle": "Zero-Downtime CI/CD Pipelines with Docker & GitHub Actions", "blogThreeDescription": "A practical guide to containerized pipelines with health checks, CDN invalidation, and automated rollback."
+  },
   "Sections": {
     "skillsTitle": "Core Engineering Skills",
     "skillsSubtitle": "Modern technology ecosystem and architectures deployed in production environments.",
@@ -21,6 +64,16 @@
     "blogSubtitle": "Deep dives into backend optimization, debugging, and system design.",
     "connectTitle": "Let's Connect",
     "connectSubtitle": "Always open to discussing scalable architectures, cloud engineering, and career opportunities."
+  },
+  "Blog": {
+    "title": "BLOG & WRITING",
+    "subtitle": "In-depth engineering notes on distributed systems, cloud infrastructure, and backend optimization.",
+    "allArticles": "ALL ARTICLES",
+    "readArticle": "Read Article",
+    "backToBlog": "Back to Blog",
+    "publishedOn": "Published on",
+    "readingTime": "min read",
+    "noPosts": "No articles found in this category."
   },
   "Footer": {
     "rights": "All rights reserved by Kats205. Designed with Apple Dark Mode aesthetics."
