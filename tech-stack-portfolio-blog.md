@@ -1,85 +1,44 @@
 # Tech Stack — Portfolio & Blog Cá Nhân
 
-## Tổng quan kiến trúc
+Tài liệu tóm tắt kiến trúc hiện tại. Quy tắc làm việc và lệnh kiểm tra nằm trong [AGENTS.md](AGENTS.md); phiên bản chính xác nằm trong manifest của từng ứng dụng.
 
-```
-[Next.js Frontend] ---HTTP/REST---> [ASP.NET Core Web API] ---EF Core---> [PostgreSQL (Supabase)]
-     (Vercel)                           (Railway/Render)
-```
+## Kiến trúc
 
-## 1. Frontend — Next.js (React)
-
-- **Router:** App Router (Next.js 13+)
-- **Rendering:** SSG/ISR cho trang blog để tối ưu SEO và tốc độ tải
-  - Danh sách bài viết + trang chi tiết dùng `generateStaticParams` kết hợp `revalidate` (ISR) thay vì fetch mỗi lần
-- **Lý do chọn:** SEO tốt (quan trọng với blog cần Google index), performance cao, dễ deploy trên Vercel
-
-## 2. Backend — ASP.NET Core Web API
-
-**Packages cần thiết:**
-```
-Npgsql.EntityFrameworkCore.PostgreSQL
-Microsoft.EntityFrameworkCore.Design
+```text
+Next.js frontend → HTTP/REST → ASP.NET Core API → EF Core/Npgsql → PostgreSQL
 ```
 
-**Cấu trúc project gợi ý:**
-```
-/Controllers
-  - PostsController.cs      // CRUD bài viết
-  - AuthController.cs        // login admin
-  - TagsController.cs
-/Models
-  - Post.cs
-  - Tag.cs
-/Data
-  - AppDbContext.cs
-```
+Frontend phụ trách giao diện và hiển thị nội dung; backend quản lý nghiệp vụ, xác thực và dữ liệu. Supabase đóng vai trò lưu trữ PostgreSQL, không thay thế API hoặc cơ chế auth của backend.
 
-**Ghi chú về auth:**
-- Vì chỉ 1 admin quản trị nội dung → không cần hệ thống user phức tạp
-- Chỉ cần 1 tài khoản admin + JWT đơn giản để bảo vệ các API `POST`/`PUT`/`DELETE`
-- API `GET` (đọc bài viết) để public, không cần auth
+## Công nghệ đang dùng
 
-## 3. Database — PostgreSQL (Supabase)
+| Thành phần | Công nghệ | Vị trí |
+| --- | --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript, App Router | `frontend/` |
+| Ngôn ngữ giao diện | next-intl 4, VI mặc định và EN | `frontend/i18n/`, `frontend/messages/` |
+| Giao diện và chuyển động | CSS custom properties, GSAP 3, @gsap/react | `frontend/app/globals.css`, `frontend/components/` |
+| Công cụ frontend | pnpm, ESLint 9, TypeScript; Agentation hỗ trợ phát triển | `frontend/package.json` |
+| Backend | ASP.NET Core 9 Web API, JWT authentication | `backend/PortfolioBlog.Api/` |
+| Dữ liệu | EF Core 9, Npgsql 9, PostgreSQL | `Data/`, `Models/`, `Migrations/` trong backend |
 
-- Lấy connection string PostgreSQL từ Supabase project settings
-- Dùng trong `appsettings.json` / biến môi trường (`.env`) của ASP.NET Core — **không commit vào Git**
-- Vẫn dùng EF Core Migrations như bình thường; Supabase chỉ đóng vai trò host Postgres
-- Free tier Supabase: ~500MB, đủ dùng cho blog cá nhân
+Nguồn phiên bản: [frontend/package.json](frontend/package.json) và [PortfolioBlog.Api.csproj](backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj). Thiết kế tham khảo [DESIGN.md](DESIGN.md); token đang sử dụng nằm trong CSS của frontend.
 
-## 4. Deploy & Domain
+## Các hợp đồng chính
 
-| Phần | Nơi deploy | Ghi chú |
-|---|---|---|
-| Next.js | Vercel | Free tier, CI/CD tự động từ GitHub |
-| ASP.NET Core API | Railway hoặc Render | Free tier có thể "ngủ" sau thời gian không dùng |
-| Database | Supabase | Free tier ~500MB |
-| Domain `.vn` | Trỏ DNS về Vercel (frontend) | API thường dùng subdomain riêng, vd `api.tenmien.vn` |
+- **API:** client chung là `frontend/lib/api.ts`. `NEXT_PUBLIC_API_URL` là origin (mặc định `http://localhost:5000`); endpoint bao gồm `/api/...`.
+- **Auth:** một admin; login đặt JWT trong cookie HttpOnly. Browser gửi credentials và header `X-CSRF-Token` cho thao tác ghi. GET nội dung public; `/api/auth/me` và logout cần auth; login public và được miễn CSRF.
+- **Dữ liệu:** posts, tags, projects, project steps, skills, experience, certifications và admin; schema do EF Core migrations quản lý.
+- **Rendering:** cấu hình theo từng route; danh sách blog hiện dùng `force-dynamic`. Không coi toàn bộ ứng dụng là SSG/ISR.
+- **i18n:** route có tiền tố `/vi` hoặc `/en`; nhãn giao diện có hai bản dịch. Không suy ra toàn bộ nội dung database đã hỗ trợ song ngữ.
+- **Hiện trạng UI:** có trang chủ, danh sách/chi tiết blog và danh sách projects. Admin UI và chi tiết project chưa được triển khai; nội dung demo/fallback không chứng minh API hoạt động.
 
-**Lưu ý về domain `.vn`:**
-- Phải đăng ký qua nhà đăng ký được VNNIC ủy quyền (Mắt Bão, PA Vietnam, Nhân Hòa...)
-- Không đăng ký được qua Namecheap/GoDaddy như domain quốc tế
-- Giá tham khảo: ~350k–750k/năm tùy loại (`.vn`, `.com.vn`...)
+## Triển khai và cấu hình
 
-## 5. GitHub Repository
+Định hướng hạ tầng: Vercel cho frontend, Railway hoặc Render cho API, Supabase cho PostgreSQL. Đây là định hướng, không phải xác nhận các dịch vụ đã được triển khai.
 
-- **Visibility:** Public — để showcase code cho nhà tuyển dụng/đồng nghiệp
-- **License gợi ý:** MIT License (đơn giản, phổ biến, cho phép người khác dùng lại code)
-- **Trước khi public, cần đảm bảo:**
-  - Không commit `.env`, connection string, API key
-  - Thêm `.gitignore` từ đầu dự án
-  - Nếu lỡ commit secrets trước đó, cần xóa khỏi git history (không chỉ xóa file)
+- Local: frontend `http://localhost:3000`, API `http://localhost:5000`.
+- Production: cấu hình API origin, CORS `AllowedOrigins` và credentials theo domain thực tế.
+- Connection string và JWT secret dùng cấu hình môi trường; không commit giá trị thật. Tham khảo các file cấu hình mẫu đã được làm sạch.
+- Giá dịch vụ, hạn mức, domain và trạng thái triển khai cần kiểm tra khi thực hiện deploy; không cố định trong tài liệu này.
 
-## 6. Checklist triển khai (gợi ý thứ tự)
-
-- [ ] Thiết kế schema `Post` / `Tag` trong PostgreSQL
-- [ ] Setup project ASP.NET Core Web API, kết nối Supabase qua Npgsql
-- [ ] Viết migrations + seed data mẫu
-- [ ] Xây dựng API CRUD cho `Post`, `Tag`
-- [ ] Setup JWT auth cho admin
-- [ ] Khởi tạo Next.js project, cấu hình App Router + ISR
-- [ ] Kết nối Next.js gọi API backend
-- [ ] Deploy backend lên Railway/Render
-- [ ] Deploy frontend lên Vercel
-- [ ] Mua domain `.vn`, trỏ DNS về Vercel
-- [ ] Cấu hình subdomain API (vd `api.tenmien.vn`)
+Chi tiết kiến trúc: [project.md](.agents/rules/project.md). Tiêu chí kiểm tra: [quality.md](.agents/rules/quality.md). Theo dõi công việc: [task_tracking_protocol.md](.agents/rules/task_tracking_protocol.md).
