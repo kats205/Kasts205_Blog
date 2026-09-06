@@ -1,85 +1,37 @@
 # Kasts205 Blog — Agent Guide
 
-## Project Snapshot
-- **Frontend:** Next.js (App Router) + TypeScript — SSG/ISR, deployed on Vercel.
-- **Backend:** ASP.NET Core 8 Web API — CRUD, JWT Auth (single admin), deployed on Railway/Render.
-- **Database:** PostgreSQL hosted on Supabase, accessed via EF Core 8 + Npgsql.
-- **Auth:** Single-admin JWT — only `POST`/`PUT`/`DELETE` endpoints require auth; all `GET` endpoints are public.
-- **Design:** Dark-mode-first, Apple-inspired tokens (DESIGN.md), GSAP animations.
-- **i18n:** `next-intl` — bilingual VI (default) / EN, scope: UI labels + content.
+## Start here
+- Check `git status --short`; preserve existing user changes and keep work scoped to the request.
+- Read `.agents/rules/project.md` before changing app behavior; it owns architecture, API/auth contracts and frontend conventions.
+- Read `.agents/rules/quality.md` before editing and reporting completion; it owns verification commands and release safeguards.
+- For substantial implementation, follow `.agents/rules/task_tracking_protocol.md`. Load only relevant skills and references.
+- Verify implementation facts against source. Resolve conflicting guidance using the ownership above.
 
-## Project Structure
-```
-/frontend               ← Next.js app (App Router)
-  /app
-    /[locale]           ← next-intl locale routing
-      /blog             ← blog list + [slug]
-      /projects         ← projects list + [slug]
-      /admin            ← protected dashboard
-        /posts          ← list, /new, /[id]
-        /projects       ← list, /new, /[id]
-        /skills
-        /experience
-        /certifications
-        /login
-  /components           ← GlobalNav, Footer, shared UI
-  /lib                  ← api.ts, gsap.ts
-  /i18n
-    /messages           ← vi.json, en.json
-/backend
-  /Controllers          ← PostsController, ProjectsController, AuthController, etc.
-  /Models               ← Post, Tag, Project, Skill, Experience, Certification, Admin
-  /Data                 ← AppDbContext
-  /Migrations           ← EF Core migrations
-  /DTOs                 ← Request/Response DTOs
-```
+## Project map
+- `frontend/`: Next.js App Router, React, TypeScript and pnpm. Routes live in `app/[locale]/`; shared UI in `components/`.
+- `backend/PortfolioBlog.Api/`: ASP.NET Core API, EF Core and PostgreSQL.
+- `DESIGN.md`: design reference. `Docs/`: plans and reference documents.
+- Exact dependency versions live in the frontend package manifest and backend project file.
 
-## Core Commands
-- Build backend:         `dotnet build backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj`
-- Run backend:           `dotnet run --project backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj`
-- Apply migrations:      `dotnet ef database update` (run from `backend/PortfolioBlog.Api/`)
-- Run frontend dev:      `pnpm dev` from `frontend/`
-- Build frontend prod:   `pnpm build` from `frontend/`
-- Install frontend pkg:  `pnpm add <pkg>` from `frontend/`
+## Documentation
+- Use official documentation for the installed or requested version. For Codex and other OpenAI products, use OpenAI Docs and local CLI help.
 
-## Verification & Pre-Flight Checks (Context-Aware)
-*Run only the checks relevant to the files/layers you modified — **do not blindly run all commands on every small change**:*
-- **Frontend TypeScript check** (when modifying `.ts` / `.tsx` files or types):  
-  `pnpm tsc --noEmit` (from `frontend/`)
-- **Frontend Linter check** (when adding/modifying components, imports, or code style):  
-  `pnpm lint` (from `frontend/`)
-- **Frontend Production Build** (when modifying layout, routing config, `next-intl`, or global CSS):  
-  `pnpm build` (from `frontend/`)
-- **Backend Build & Validation** (when modifying `.cs` files, Controllers, DTOs, or EF Models):  
-  `dotnet build backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj`
-- **Git Security & Ignore check** (before committing or when adding new config files):  
-  `git status -s` *(ensure no `.env`, `appsettings.*.json`, or real secrets appear untracked)*
+## Automatic tool routing
+- Infer the smallest useful toolset from the prompt; do not require the user to name a tool or run a command.
+- Use CodeGraph first for symbols, callers, callees, imports, dependencies, impact analysis, affected tests and request-flow tracing. Sync after batch changes when its watcher has not caught up.
+- Use Codebase Memory for repository-wide architecture, cross-layer discovery, clusters and hotspots.
+- After completing a cross-layer feature, structural refactor, or a batch/merge/pull changing many source files, refresh Codebase Memory once before reporting completion. Skip isolated small edits and documentation-only changes.
+- Prefer the MCP `index_repository` tool with `repo_path` set to the current checkout's resolved root, `mode: moderate` and `persistence: false`. Reuse a project name only when its indexed root matches this checkout; otherwise let the tool derive the name to avoid overwriting another checkout's index.
+- CLI fallback: from the repository root, run `./tools/codebase-memory-mcp.exe cli index_repository --repo-path . --mode moderate --persistence false` when that executable exists; otherwise use an installed `codebase-memory-mcp` command. Check `index_status` for the returned project and report refresh failures instead of claiming the index is current.
+- Read source directly for a named file, exact text, configuration, documentation, logs and final verification. Source is authoritative when an index conflicts with it.
+- If a tool is unavailable or stale, state the limitation briefly and continue with the narrowest reliable source-based fallback.
 
+## Development
+- Frontend: run `pnpm dev` from `frontend/`.
+- Backend: run `dotnet run --project backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj` from the repository root.
 
-## Approved Libraries
-- `next-intl` — i18n (VI/EN bilingual, explicitly approved)
-- `gsap` — animations (ScrollTrigger, SplitText)
-- Markdown editor: TBD (approve per session if needed)
-
-## Operating Rules
-- Read `.agents/rules/project.md` before changing app behavior.
-- Read `.agents/rules/quality.md` before claiming work is done.
-- Never commit `.env`, `appsettings.json` with real secrets, or connection strings.
-- Keep backend API routes and frontend fetch calls in sync.
-- Do not introduce new frontend libraries unless explicitly requested.
-- Use CSS custom properties from DESIGN.md tokens — never inline hex.
-- Admin routes pattern: list at `/admin/[entity]`, create at `/new`, edit at `/[id]`.
-- Use Context7 for current docs when working with library/framework/API/CLI syntax.
-
-## Security Model
-- **Auth mechanism:** Single-admin JWT — admin logs in via `POST /api/auth/login` (AuthController) to receive a token, attached in header `Authorization: Bearer <token>` for write requests.
-- **HTTP Method Permissions:**
-  - `GET` — public, auth not required (read posts, tags, projects, etc.)
-  - `POST` / `PUT` / `DELETE` — protected via `[Authorize]`
-- **Secret management:** PostgreSQL connection string and JWT secret key are stored in environment variables and never committed to Git. The `.gitignore` file must cover `appsettings.Development.json`, `.env`, and `.env.local` from the first commit — since the repo is public on GitHub, leaked history cannot be undone.
-- **CORS:** Frontend and backend are deployed on separate domains → configure CORS whitelist origin (Vercel URL + `localhost:3000` for dev). Do not use `AllowAnyOrigin()` in production.
-
-## Useful Workflows
-- Bug fix:        `.agents/workflows/fix-bug.md`
-- New feature:    `.agents/workflows/plan-feature.md`
-- Prompt tuning:  `.agents/workflows/enhance-prompt.md`
+## Output
+- Keep progress and final responses concise; provide detail when requested or needed to explain a failure.
+- Do not repeat patches, full file contents or line-by-line diffs in responses.
+- Summarize edits as `Edited <file> (+N -N)` using verified counts for the current change; omit counts if unavailable.
+- Report verification briefly. These rules govern agent output, not automatic CLI diff rendering.

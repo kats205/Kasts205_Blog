@@ -1,34 +1,33 @@
 # Project Rules
 
+This file owns app architecture and runtime contracts. Use `AGENTS.md` for tool routing and `.agents/rules/quality.md` for verification.
+
 ## Architecture
-- `backend/` owns all API routes, business logic, data access (EF Core), and auth.
-- `frontend/` is a Next.js App Router app that consumes the backend API via HTTP/REST.
-- Keep API route paths and frontend fetch calls in sync at all times.
-- Prefer existing controller/model/service folders over creating new top-level areas.
-- Blog content is stored in PostgreSQL (Supabase) — no local file storage for content.
+- Frontend: Next.js 16 App Router, React 19, TypeScript, next-intl and GSAP; use pnpm.
+- Backend: ASP.NET Core 9 controllers, EF Core 9 + Npgsql, PostgreSQL hosted on Supabase.
+- Use `frontend/package.json` and `backend/PortfolioBlog.Api/PortfolioBlog.Api.csproj` for exact versions.
+- Backend owns business logic, auth and persistence. Reuse existing controllers, DTOs, models and helpers; keep frontend request/response contracts aligned.
+- Database content is authoritative. Existing frontend demo/fallback content is not proof of a working API connection.
 
-## Runtime Contracts
-- Backend API base URL: `http://localhost:5000/api` (local dev) / `https://api.<domain>.vn` (production).
-- Frontend dev server: `http://localhost:3000` (Next.js default).
-- CORS must allow the Next.js origin in `backend/Program.cs`.
-- HTTPS redirection is intentionally disabled locally to avoid CORS redirect issues.
+## Runtime and Auth
+- Local frontend: `http://localhost:3000`; backend: `http://localhost:5000`.
+- Use `apiFetch` from `frontend/lib/api.ts` for backend calls. `NEXT_PUBLIC_API_URL` is the origin (local default `http://localhost:5000`), without `/api`; pass endpoints such as `/api/posts`.
+- Configure CORS in `backend/PortfolioBlog.Api/Program.cs`: explicit origins with credentials; production origins come from `AllowedOrigins`.
+- Single admin, no registration. Login sets the JWT `token` cookie (HttpOnly) and readable `csrf_token`; the browser client includes credentials.
+- Content GETs are public. Content writes and auth `me`/logout require authorization; login is public.
+- CSRF middleware checks POST/PUT/DELETE except login, comparing `X-CSRF-Token` with the cookie. Keep middleware and client coverage aligned when adding methods.
+- Never commit real secrets; keep production secrets in environment configuration. Never reuse the existing development JWT fallback in production.
 
-## Auth
-- Only 1 admin account. No user registration system needed.
-- `POST`/`PUT`/`DELETE` endpoints require a valid JWT Bearer token.
-- `GET` endpoints (reading posts, tags) are fully public — no token required.
-- JWT secret must live in environment variables only; never hardcoded or committed.
+## Data
+- Models, DTOs, DbContext and migrations live under `backend/PortfolioBlog.Api/`; migrations belong in `Migrations/`.
+- Entities include posts, tags, projects, skills, experience, certifications and admin. Inspect actual models/DTOs before changing fields; post publication uses `IsPublished`.
+- Preserve unique, URL-safe slugs and existing relationships. Add migrations for persisted schema changes.
+- Connection configuration uses `ConnectionStrings:DefaultConnection`; keep real values in environment variables or ignored local settings.
 
-## Data Layer
-- EF Core migrations live in `backend/Migrations/`.
-- Update migrations whenever a persisted model (`Post`, `Tag`) changes.
-- Connection string comes from environment variables / `appsettings.Development.json` (gitignored).
-- Supabase is the Postgres host; EF Core treats it as standard Postgres via Npgsql.
-
-## Content Model
-- Core entities: `Post` (title, slug, content, tags, publishedAt, isDraft) and `Tag` (name, slug).
-- Slugs must be unique and URL-safe.
-
-## SEO & Rendering
-- Blog listing and post detail pages use SSG + ISR (`generateStaticParams` + `revalidate`) in Next.js.
-- Avoid client-side-only rendering for public content pages — SEO depends on it.
+## Frontend
+- Routes use `app/[locale]/`; routing is defined in `i18n/routing.ts`. Keep VI/EN labels in `messages/vi.json` and `messages/en.json` aligned.
+- Reuse locale-aware navigation from `i18n/routing.ts` and existing animation components.
+- Reuse existing dependencies; do not add frontend libraries without explicit user authorization.
+- Use active CSS custom properties in `app/globals.css`; define new colors as tokens. Consult root `DESIGN.md` and preserve current design unless the task changes it.
+- Preserve each route's rendering/cache strategy unless explicitly changing it; blog listing currently uses `force-dynamic`. Do not assume all public pages use SSG/ISR.
+- Keep public content and metadata accessible to server rendering. Admin and project detail pages are not implemented yet.
