@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import LocalePageTransition from "@/components/layout/LocalePageTransition";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import { Agentation } from "agentation";
 
 const playfair = Playfair_Display({
   subsets: ["latin", "vietnamese"],
@@ -55,6 +56,7 @@ export default async function RootLayout({
             <main className="flex-1 w-full pt-24">{children}</main>
           </LocalePageTransition>
           <Footer />
+          {process.env.NODE_ENV === "development" && <Agentation />}
         </NextIntlClientProvider>
       </body>
     </html>

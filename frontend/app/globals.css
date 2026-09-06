@@ -468,6 +468,24 @@ main p,
   grid-template-columns: 1fr;
   gap: 2rem;
   width: 100%;
+  align-items: stretch;
+}
+
+.grid-3col > * {
+  display: flex;
+  min-width: 0;
+}
+
+.grid-3col .card-editorial {
+  width: 100%;
+  min-height: 100%;
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.45s ease;
+}
+
+.grid-3col > *:hover .card-editorial,
+.grid-3col > *:focus-within .card-editorial {
+  transform: translateY(-0.35rem);
+  box-shadow: 0 1rem 2.5rem rgba(9, 9, 11, 0.12);
 }
 
 @media (min-width: 768px) {
@@ -1083,6 +1101,57 @@ main p,
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
   align-items: stretch;
+}
+
+.certifications-grid > * {
+  display: flex;
+  min-width: 0;
+}
+
+.certifications-grid .certification-card > a,
+.certifications-grid .certification-card > div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.45s ease, border-color 0.45s ease;
+}
+
+.certifications-grid > *:hover .certification-card > a,
+.certifications-grid > *:hover .certification-card > div,
+.certifications-grid > *:focus-within .certification-card > a {
+  transform: translateY(-0.35rem);
+}
+
+.certifications-grid .certification-card > a,
+.certifications-grid .certification-card > div,
+.certifications-grid .certification-card h3,
+.certifications-grid .certification-card p,
+.certifications-grid .certification-card span {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, opacity 0.35s ease;
+}
+
+.certifications-grid > *:hover .certification-card > a,
+.certifications-grid > *:hover .certification-card > div,
+.certifications-grid > *:focus-within .certification-card > a,
+.certifications-grid > *:focus-within .certification-card > div {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.certifications-grid > *:hover .certification-card h3,
+.certifications-grid > *:hover .certification-card p,
+.certifications-grid > *:hover .certification-card span,
+.certifications-grid > *:focus-within .certification-card h3,
+.certifications-grid > *:focus-within .certification-card p,
+.certifications-grid > *:focus-within .certification-card span {
+  color: var(--color-ink-black);
+}
+
+.certifications-grid > *:hover .certification-card p,
+.certifications-grid > *:focus-within .certification-card p {
+  opacity: 1;
 }
 
 .certification-card h3 {
